@@ -1,6 +1,14 @@
 # tf-molecule-sns-fanout-aws
 
-SNS topic with subscriptions and optional policy for fanout patterns.
+An SNS fanout molecule: one SNS topic with any number of subscriptions and an optional access policy, composed from PlatformStackPulse SNS atoms.
+
+## Features
+
+- **SNS topic** — provisions a single SNS topic (via `tf-atom-sns-topic-aws`) with tf-label-driven naming and tagging.
+- **Fanout subscriptions** — attaches an arbitrary list of subscriptions (`sqs`, `lambda`, `http`/`https`, `email`, `sms`, etc.) to the topic from the `subscriptions` input.
+- **Optional topic policy** — applies a JSON IAM access policy to the topic only when `topic_policy` is set (via `tf-atom-sns-topic-policy-aws`).
+- **tf-label context chaining** — accepts and forwards the full tf-label `context`, so namespace/stage/name/tags flow consistently to every atom.
+- **Enable/disable switch** — `enabled = false` (through `module.this.enabled`) provisions nothing, so the molecule can be toggled per environment.
 
 ## Usage
 
@@ -14,8 +22,20 @@ module "notifications" {
 
   subscriptions = [
     { protocol = "sqs", endpoint = module.queue.queue_arn },
-    { protocol = "lambda", endpoint = module.processor.function_arn }
+    { protocol = "lambda", endpoint = module.processor.function_arn },
   ]
+
+  # Optional: attach an access policy to the topic
+  topic_policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [{
+      Sid       = "AllowPublish"
+      Effect    = "Allow"
+      Principal = { Service = "events.amazonaws.com" }
+      Action    = "sns:Publish"
+      Resource  = "*"
+    }]
+  })
 }
 ```
 
@@ -76,3 +96,11 @@ No resources.
 | <a name="output_topic_arn"></a> [topic\_arn](#output\_topic\_arn) | ARN of the SNS topic |
 | <a name="output_topic_name"></a> [topic\_name](#output\_topic\_name) | Name of the SNS topic |
 <!-- END_TF_DOCS -->
+
+## Tests
+
+Plan-only unit tests run against a mocked AWS provider (no real AWS calls):
+
+```bash
+terraform init -backend=false && terraform test -test-directory=tests/unit
+```
