@@ -23,7 +23,7 @@ An SNS fanout molecule: one SNS topic with any number of subscriptions and an op
 
 ```hcl
 module "notifications" {
-  source = "git::https://github.com/PlatformStackPulse/tf-molecule-sns-fanout-aws.git?ref=v1.0.0"
+  source = "git::https://github.com/PlatformStackPulse/tf-molecule-sns-fanout-aws.git?ref=v1.1.1"
 
   namespace   = "psp"
   environment = "prod"
@@ -64,10 +64,10 @@ No providers.
 
 | Name | Source | Version |
 |------|--------|---------|
-| <a name="module_subscriptions"></a> [subscriptions](#module\_subscriptions) | git::https://github.com/PlatformStackPulse/tf-atom-sns-topic-subscription-aws.git | 7a83cfcf5c70e8826cda3c1dd6e97ce1c7bc4c63 |
+| <a name="module_subscriptions"></a> [subscriptions](#module\_subscriptions) | git::https://github.com/PlatformStackPulse/tf-atom-sns-topic-subscription-aws.git | v1.1.0 |
 | <a name="module_this"></a> [this](#module\_this) | git::https://github.com/PlatformStackPulse/tf-label.git | v1.0.0 |
-| <a name="module_topic"></a> [topic](#module\_topic) | git::https://github.com/PlatformStackPulse/tf-atom-sns-topic-aws.git | 69c0da3e590cb2771ed79fede69948b2b83b6cfa |
-| <a name="module_topic_policy"></a> [topic\_policy](#module\_topic\_policy) | git::https://github.com/PlatformStackPulse/tf-atom-sns-topic-policy-aws.git | fc531daf576462d3c04d6eb5c23d00d0fed171ba |
+| <a name="module_topic"></a> [topic](#module\_topic) | git::https://github.com/PlatformStackPulse/tf-atom-sns-topic-aws.git | v1.1.0 |
+| <a name="module_topic_policy"></a> [topic\_policy](#module\_topic\_policy) | git::https://github.com/PlatformStackPulse/tf-atom-sns-topic-policy-aws.git | v1.1.0 |
 
 ### Resources
 
